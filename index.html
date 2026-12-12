@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帶玩講解稿</title>
+<style>
+:root{--ink:#2a2620;--paper:#f7f3ea;--card:#fff;--line:#e3dccd;--dim:#6f685c;
+ --war:#d0543f;--trade:#b8912f;--dip:#2f8fc9;--army:#3e9c5a;--relic:#8a5cc0;--capt:#a0522d;--base:#5a5f6e;
+ --wind:#9b98a6;--earth:#8a5a44;--water:#2f86b0;--fire:#e8c21e;
+ --p1:#c0303f;--p2:#9a5ec8;--p3:#e0702a;--p4:#7a7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0;letter-spacing:.04em}
+.sub{color:var(--dim);font-size:13.5px;margin:4px 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.ic{width:22px;height:22px;vertical-align:-5px;flex:none}
+.ic.lg{width:30px;height:30px;vertical-align:-9px}
+.ic.sm{width:17px;height:17px;vertical-align:-3px}
+/* 時間條 */
+.timebar{display:flex;margin:18px 0 6px;border-radius:10px;overflow:hidden;height:38px;box-shadow:0 1px 3px #0002}
+.timebar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;border-right:2px solid #fff;text-align:center;line-height:1.1;padding:0 2px}
+.timebar div:last-child{border-right:0}
+.legend-row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--dim)}
+.legend-row span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* 盒子 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 1px 2px #0001}
+.box h2{margin:0 0 10px;font-size:18px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rules li{counter-increment:r;display:flex;gap:10px;align-items:flex-start}
+.rules li::before{content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.check li{display:flex;gap:9px;align-items:flex-start}
+.check li::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-top:4px}
+.warn{background:#fff4e0;border:1.5px dashed #d0902f;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
+/* 段落卡 */
+.sec{background:var(--card);border-radius:16px;margin:22px 0;overflow:hidden;border:2px solid var(--c);box-shadow:0 2px 6px #0001;break-inside:avoid}
+.sec-h{background:var(--c);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h h3{margin:0;font-size:19px;flex:1;min-width:160px}
+.chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.sec-b{padding:14px 16px 16px}
+.tokens{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;background:var(--ct);border-radius:10px;padding:8px 10px;margin-bottom:12px;font-size:13.5px}
+.tokens b{color:var(--c);margin-right:2px}
+.tk{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:2px 9px 2px 4px}
+.say{position:relative;background:var(--ct);border-left:5px solid var(--c);border-radius:4px 12px 12px 4px;padding:9px 13px 9px 40px;margin:10px 0}
+.say::before{content:"🗣";position:absolute;left:11px;top:8px;font-size:18px}
+.do{display:flex;gap:9px;align-items:flex-start;border:1.5px dashed var(--c);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14.5px}
+.do::before{content:"✋";font-size:18px;line-height:1.3}
+.do b{color:var(--c)}
+.keep{background:var(--c);color:#fff;border-radius:10px;padding:9px 14px;margin-top:12px;font-weight:800;display:flex;gap:10px;align-items:center}
+.keep::before{content:"★";font-size:20px}
+.later{font-size:13px;color:var(--dim);margin-top:8px}
+.later b{color:var(--ink)}
+figure{margin:12px 0;background:#fcfbf7;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--dim);margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--ct,#f1ece0)}
+/* 資源小卡 */
+.rc{display:inline-flex;width:26px;height:36px;border-radius:4px;align-items:center;justify-content:center;box-shadow:0 1px 2px #0005;vertical-align:middle;margin:1px}
+.rc svg{width:20px;height:20px}
+.rc.wind{background:var(--wind)}.rc.earth{background:var(--earth)}.rc.water{background:var(--water)}.rc.fire{background:var(--fire)}
+.rc.ww{background:linear-gradient(135deg,var(--wind) 50%,var(--water) 50%)}.rc.ef{background:linear-gradient(135deg,var(--earth) 50%,var(--fire) 50%)}
+.rc.all{background:conic-gradient(var(--earth) 0 25%,var(--water) 0 50%,var(--fire) 0 75%,var(--wind) 0)}
+.rc.empty{background:transparent;box-shadow:none;border:1.5px dashed #b9b2a3}
+/* 貿易軌 */
+.track{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;max-width:620px;margin:0 auto}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0;border-radius:6px}
+.slot .pr{font-size:12px;font-weight:800;color:var(--trade)}
+.slot.t1{background:#fde7c4}.slot.t3{background:#d8f0dc}
+.trade3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tcard{border-radius:10px;padding:8px;text-align:center;border:2px solid var(--line);background:#fff}
+.tcard .big{font-size:28px;font-weight:900;line-height:1.1}
+.tcard.a{border-color:#e8a73a;background:#fff7e8}.tcard.b{border-color:#9a958a}.tcard.c{border-color:var(--army);background:#eff9f1}
+/* 軍隊 */
+.armies{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.army{border-radius:12px;padding:8px 6px;text-align:center;color:#fff}
+.army .pw{font-size:24px;font-weight:900;line-height:1.1}
+.army .pips{background:#fff;border-radius:8px;padding:4px 2px;margin-top:6px;min-height:34px}
+.army .one{font-size:12px;margin-top:4px;opacity:.95}
+.army.wind{background:#7d7a8a}.army.earth{background:var(--earth)}.army.water{background:var(--water)}.army.fire{background:#c9a414}
+/* 流程 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.ph{color:#fff;border-radius:22px;padding:6px 16px;font-weight:900;font-size:16px}
+.arrow{font-size:20px;color:var(--dim);font-weight:900}
+.cheat{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px 16px;break-before:page}
+.cheat h2{margin:0 0 8px;font-size:20px;text-align:center}
+.cheat .row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:center}
+.cheat .k{color:#fff;border-radius:8px;text-align:center;font-weight:900;padding:4px 0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.faq div{background:#fbf9f4;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.faq b{display:block;color:var(--war)}
+@media(max-width:640px){.armies{grid-template-columns:repeat(2,1fr)}.faq{grid-template-columns:1fr}.trade3{grid-template-columns:1fr}.timebar div{font-size:10px}.cheat .row{grid-template-columns:1fr}}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12.5pt}
+ .wrap{max-width:none;padding:0}
+ .btn{display:none}
+ .box,.sec,figure,table,.faq div{break-inside:avoid}
+ .pb{break-before:page}
+}
+</style></head><body>
+
+<!-- 圖示：沿用 實體桌遊化_示意.html 的指示物 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9b98a6"/><path d="M5 9h9a2.5 2.5 0 1 0-2.5-2.5M5 13h12a2.5 2.5 0 1 1-2.5 2.5M5 17h6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#8a5a44"/><path d="M4 17l5-8 3 4 2-3 6 7z" fill="#111"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86b0"/><path d="M12 4c3 4.5 5 7 5 9.5a5 5 0 0 1-10 0C7 11 9 8.5 12 4z" fill="#fff"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e8c21e"/><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .5 2 1.5 2.5 2 3 .5-3-1-5 1-8z" fill="#111"/></symbol>
+<symbol id="i-anyel" viewBox="0 0 24 24"><path d="M12 12V1A11 11 0 0 1 23 12z" fill="#a9773f"/><path d="M12 12h11a11 11 0 0 1-11 11z" fill="#3f86c9"/><path d="M12 12v11A11 11 0 0 1 1 12z" fill="#d4543f"/><path d="M12 12H1A11 11 0 0 1 12 1z" fill="#ececec"/><circle cx="12" cy="12" r="4" fill="#fff"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9b04a" stroke="#8a6c1e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#8a6c1e" stroke-width="2"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.6z" fill="#c9a45c" stroke="#6a5020" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 7.6l1.4 3.1 3.4.3-2.6 2.3.8 3.3L12 14.8l-3 1.8.8-3.3-2.6-2.3 3.4-.3z" fill="#fff"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/></symbol>
+<symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6b2a22" stroke="#3a120e" stroke-width="1"/><circle cx="12" cy="12" r="9" fill="none" stroke="#e6d3a8" stroke-width=".8"/><path d="M7.5 17v-5h1v-1.5h1V12h1.2V9.5L12 7.5l1.3 2V12h1.2v-1.5h1V12h1v5z" fill="#e6d3a8"/><circle cx="17" cy="9" r=".9" fill="#e6d3a8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2b2f45" stroke="#e0c34a" stroke-width="1.5"/><path d="M13 3l-6 10h5l-1 8 6-10h-5z" fill="#e0c34a"/></symbol>
+<symbol id="i-boltpoints" viewBox="0 0 24 24"><use href="#i-bolt"/><circle cx="17.5" cy="16.5" r="5.1" fill="#e0c34a" stroke="#2b2f45" stroke-width=".9"/><text x="17.5" y="19.1" text-anchor="middle" font-size="7.5" font-weight="900" fill="#2b2f45">2</text></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="M19 3l-9 9-2-2-2 2 3 3-4 4 2 2 4-4 3 3 2-2-2-2 9-9V3z" fill="#b9c2cc" stroke="#2a2a2a" stroke-width=".8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#6f7c8c" stroke="#333" stroke-width="1.2"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><g stroke="#2a2a2a" stroke-width="1"><path d="M3 17v2.5a9 3 0 0 0 18 0V17" fill="#a3a8b0"/><ellipse cx="12" cy="17" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 12.5v2.5a9 3 0 0 0 18 0v-2.5" fill="#a3a8b0"/><ellipse cx="12" cy="12.5" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 8v2.5a9 3 0 0 0 18 0V8" fill="#a3a8b0"/><ellipse cx="12" cy="8" rx="9" ry="3" fill="#e2e5e9"/></g></symbol>
+<symbol id="i-newtag" viewBox="3.5 2.5 17 17" overflow="visible"><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="#e0c34a" stroke="#7a5a1e" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="6.5" font-weight="900" fill="#333">新</text></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" fill="#d4543f"/></symbol>
+<symbol id="i-boom" viewBox="0 0 24 24"><path d="M12 1l2.5 6 6-2.5-3 5.5 5.5 2-5.5 2.5 3 5.5-6-2.5L12 23l-2.5-6-6 2.5 3-5.5L1 12l5.5-2.5-3-5.5 6 2.5z" fill="#e8742f"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M7 22V9H5V3h3v2h2V3h4v2h2V3h3v6h-2v13z" fill="currentColor" stroke="#000" stroke-width=".8"/><rect x="10.5" y="13" width="3" height="5" rx="1.5" fill="#000" fill-opacity=".5"/></symbol>
+<symbol id="i-keep" viewBox="0 0 24 24"><path d="M1 22V10h3V7h2v3h2V4h2v2h1V2h2v4h1V4h2v6h2V7h2v3h3v12z" fill="currentColor" stroke="#000" stroke-width=".8"/><path d="M10 22v-5a2 2 0 0 1 4 0v5z" fill="#000" fill-opacity=".5"/></symbol>
+<symbol id="i-lb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2e9e4a" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">B</text></symbol>
+<symbol id="i-ls" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#d03a30" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3d7a4a"/><path d="M9 7l8 5-8 5z" fill="#fff"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7a3d3d"/><rect x="8" y="8" width="8" height="8" fill="#fff"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#b04030" stroke-width="2.5"/><path d="M6 6l12 12" stroke="#b04030" stroke-width="2.5"/></symbol>
+<symbol id="i-capback" viewBox="0 0 24 34"><rect x="1" y="1" width="22" height="32" rx="3" fill="#1c1e24" stroke="#c9a45c" stroke-width="1.5"/><circle cx="12" cy="13" r="6.5" fill="none" stroke="#c9a45c" stroke-width="1.2"/><path d="M8.5 15l-1-4 2.5 1.5L12 9l2 3.5 2.5-1.5-1 4z" fill="#c9a45c"/></symbol>
+<symbol id="i-capfront" viewBox="0 0 24 34"><rect x="1" y="1" width="22" height="32" rx="3" fill="#f2ecdf" stroke="#8a6c3e" stroke-width="1.2"/><rect x="3" y="3" width="18" height="12" rx="2" fill="#3a3d45"/><rect x="3" y="3" width="8" height="4" rx="1" fill="#c9a45c"/><circle cx="6" cy="19.5" r="2" fill="#c9a45c"/><path d="M10 19.5h10" stroke="#888" stroke-width="1.2"/><circle cx="6" cy="24.5" r="2" fill="#333"/><path d="M10 24.5h10" stroke="#888" stroke-width="1.2"/><circle cx="6" cy="29.5" r="2" fill="#333"/><path d="M10 29.5h10" stroke="#888" stroke-width="1.2"/></symbol>
+<symbol id="i-dip" viewBox="0 0 24 34"><rect x="1" y="1" width="22" height="32" rx="3" fill="#e8dfcb" stroke="#8a6c3e" stroke-width="1.2"/><rect x="3" y="5" width="18" height="10" rx="2" fill="#d8ccb0"/><text x="12" y="27" text-anchor="middle" font-size="7" font-weight="900" fill="#555">外交</text></symbol>
+<symbol id="i-relic" viewBox="0 0 24 34"><rect x="1" y="1" width="22" height="32" rx="3" fill="#e6e0f2" stroke="#6b4a99" stroke-width="1.2"/><rect x="3" y="8" width="18" height="22" rx="2" fill="#d4cbe6"/><text x="12" y="7" text-anchor="middle" font-size="5.5" font-weight="900" fill="#3a245a">聖物</text></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e9e4d8" stroke="#8a6c3e" stroke-width="1.6"/><use href="#i-flag" x="7" y="2" width="10" height="10"/><text x="12" y="20" text-anchor="middle" font-size="7.5" font-weight="900" fill="#222">−N</text></symbol>
+<symbol id="i-occupy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f2ecdf" stroke="#8a6c1e" stroke-width="1.6"/><use href="#i-ls" x="2.5" y="8" width="8" height="8"/><text x="12.3" y="15" font-size="7" font-weight="900" fill="#222" text-anchor="middle">+</text><use href="#i-coin" x="14" y="8" width="8" height="8"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+
+<div class="top">
+ <div>
+  <h1>帶玩講解稿｜第一次實體測試</h1>
+  <p class="sub">給帶 3 位新玩家的人用。目標是 <b>12 分鐘講完、開始玩，其餘邊玩邊補</b>。規則依交接 §4（12/11 版），<b>不開搶標模式</b>。</p>
+ </div>
+ <button class="btn" onclick="window.print()">列印／存 PDF</button>
+</div>
+
+<div class="timebar" aria-label="講解時間分配">
+ <div style="flex:1.5;background:var(--base)">①怎麼贏</div>
+ <div style="flex:1;background:#7a7f8e">②座位</div>
+ <div style="flex:1;background:#8f8a7e">③資源</div>
+ <div style="flex:1.5;background:var(--trade)">④貿易</div>
+ <div style="flex:1.5;background:var(--army)">⑤出戰</div>
+ <div style="flex:2.5;background:var(--war)">⑥開戰 拔河</div>
+ <div style="flex:2;background:var(--dip)">⑦外交</div>
+ <div style="flex:1;background:var(--capt)">⑧隊長</div>
+ <div style="flex:.6;background:#333">⑨</div>
+</div>
+<div class="legend-row">
+ <span><i class="dot" style="background:var(--trade)"></i>貿易＝金色</span>
+ <span><i class="dot" style="background:var(--army)"></i>出戰＝綠色</span>
+ <span><i class="dot" style="background:var(--war)"></i>開戰＝紅色</span>
+ <span><i class="dot" style="background:var(--dip)"></i>外交＝藍色</span>
+ <span><i class="dot" style="background:var(--relic)"></i>聖物＝紫色</span>
+ <span>（和板子上的階段標籤同色）</span>
+</div>
+
+<div class="box">
+ <h2>講解五原則（你自己看）</h2>
+ <ol class="rules">
+  <li><span><b>先講怎麼贏，再講怎麼做。</b>之後每條規則都接回「這讓你離贏更近」。</span></li>
+  <li><span><b>講解順序跟回合順序不同。</b>回合是 開戰→貿易→外交→出戰，但第一回合沒有軍隊，開戰是空的。照「拿牌→組軍→打仗→外交」講，玩家腦中是一條因果鏈，最後再用回合順序收尾。</span></li>
+  <li><span><b>只講前兩輪會遇到的事。</b>雷印加倍、借隊長、佔塔、堡壘溢傷、聖物、外交軌技能，<b>發生了再講</b>。</span></li>
+  <li><span><b>講到什麼就拿起什麼。</b>每段上方的「拿出這些」就是要擺上桌、指給大家看的指示物。</span></li>
+  <li><span><b>第一輪明牌</b>，可以互相看、你可以給建議；第二輪起收牌。</span></li>
+ </ol>
+</div>
+
+<div class="box">
+ <h2>開講前先擺好（約 5 分鐘）</h2>
+ <ul class="check">
+  <li><span>中央：<b>外交軌板</b>（外圈是分數軌）、<b>戰略台</b>（4 張外交卡 <svg class="ic sm"><use href="#i-dip"/></svg>、2 張公開隊長、克制圈、武力片 <svg class="ic sm"><use href="#i-pip"/></svg> 供應堆）</span></li>
+  <li><span><b>傭兵貿易軌</b> 4 條排滿</span></li>
+  <li><span><b>4 塊高地板</b>放在相鄰兩人之間，前線標記放中間「高地」</span></li>
+  <li><span>每人：分數標記 <svg class="ic sm"><use href="#i-coin"/></svg> 放 <b>3／4／5／6</b>（1P→4P）、勝利線標記 <svg class="ic sm"><use href="#i-flag"/></svg> 放 <b>60</b>；2 張資源牌</span></li>
+  <li><span>隊長：每人發 2 張，<b>先別讓他們選</b>，講到 ⑧ 再選</span></li>
+  <li><span>旁邊備用：戰略點 <svg class="ic sm"><use href="#i-sp"/></svg>、雷印 <svg class="ic sm"><use href="#i-boltpoints"/></svg>、減需求圓片 <svg class="ic sm"><use href="#i-minus"/></svg>、佔領獎勵片 <svg class="ic sm"><use href="#i-occupy"/></svg>、新軍隊標記 <svg class="ic sm"><use href="#i-newtag"/></svg></span></li>
+ </ul>
+ <div class="warn">⚠️ <b>先對一遍印好的卡</b>（最近改過）：聖物只有 <b>5 張</b>（泉岩已拿掉）、聖物費用 1 戰略點＋<b>9 分</b>、召喚師Ⅲ＝「隨機拿對面 1 張手牌，或抽 1」、暗影刺客Ⅲ＝「任選 2 位對手各隨機棄 1 張」。</div>
+</div>
+
+<!-- ① -->
+<section class="sec" style="--c:var(--base);--ct:#eef0f4">
+ <div class="sec-h"><div class="num">1</div><h3>一句話＋怎麼贏</h3><span class="chip">1.5 分</span><span class="chip">指著：分數軌</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic"><use href="#i-coin"/></svg>分數標記</span>
+   <span class="tk"><svg class="ic"><use href="#i-flag"/></svg>勝利線標記</span>
+   <span class="tk"><svg class="ic"><use href="#i-boltpoints"/></svg>雷印（1 個＝2 分）</span>
+  </div>
+  <div class="say">「我們是相鄰的四個國家，用四種元素的傭兵打仗、搞外交。」</div>
+  <div class="say">「每個人有兩個數字：<b>你的分數</b>，從 3～6 起跳；<b>你的勝利線</b>，從 60 起跳。分數往上爬，勝利線往下降，<b>兩個碰到的那一刻你就贏</b>，不用等回合結束。」</div>
+  <figure>
+   <svg viewBox="0 0 640 150" width="640">
+    <rect x="20" y="58" width="600" height="30" rx="15" fill="#efe6cf" stroke="#b8a77f"/>
+    <g font-size="11" fill="#8a7a55" text-anchor="middle"><text x="30" y="106">0</text><text x="170" y="106">15</text><text x="320" y="106">30</text><text x="470" y="106">45</text><text x="610" y="106">60</text></g>
+    <rect x="70" y="58" width="190" height="30" rx="15" fill="#f5d88c"/>
+    <rect x="380" y="58" width="240" height="30" rx="15" fill="#e6d3f2"/>
+    <use href="#i-coin" x="246" y="52" width="42" height="42"/>
+    <use href="#i-flag" x="366" y="50" width="44" height="44"/>
+    <path d="M292 73h40m-10-9 10 9-10 9" stroke="#b8912f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M362 73h-24m10-9-10 9 10 9" stroke="#8a5cc0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="330" y="40" text-anchor="middle" font-size="20" font-weight="900" fill="#d0543f">碰到就贏！</text>
+    <text x="150" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#8a6c1e">分數 ↑ 賣牌・外交得標・外交軌到頂</text>
+    <text x="500" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#6b4a99">勝利線 ↓ 打下高地／塔／堡壘・聖物</text>
+   </svg>
+   <figcaption>示範：把一個人的 <svg class="ic sm"><use href="#i-coin"/></svg> 往前推、<svg class="ic sm"><use href="#i-flag"/></svg> 往回推，讓兩個靠近</figcaption>
+  </figure>
+  <div class="do"><span><b>動作</b>：在分數軌上真的推一次兩個標記，讓大家看到「兩個往中間走」。</span></div>
+  <div class="keep">分數往上、勝利線往下，碰到就贏（雷印 1 個算 2 分）</div>
+ </div>
+</section>
+
+<!-- ② -->
+<section class="sec" style="--c:#6a6f80;--ct:#eef0f4">
+ <div class="sec-h"><div class="num">2</div><h3>你的座位和兩條戰線</h3><span class="chip">1 分</span><span class="chip">指著：高地板</span></div>
+ <div class="sec-b">
+  <div class="say">「你左右各有一個鄰居。你跟每個鄰居之間這塊板子就是一條<b>戰線</b>，所以每個人有左線、右線兩條。<b>軍隊只打得到左右鄰居</b>，正對面的人打不到。」</div>
+  <figure>
+   <svg viewBox="0 0 420 300" width="420">
+    <rect x="140" y="90" width="140" height="120" rx="10" fill="#fff" stroke="#c9a45c" stroke-width="2"/>
+    <text x="210" y="145" text-anchor="middle" font-size="14" font-weight="800" fill="#8a6c1e">外交軌板</text>
+    <text x="210" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="#2f8fc9">戰略台</text>
+    <!-- 高地板（四角） -->
+    <g font-size="12" font-weight="800" text-anchor="middle">
+     <rect x="40" y="215" width="90" height="56" rx="8" fill="#fde3df" stroke="#c0303f" stroke-width="3"/><text x="85" y="240" fill="#333">高地板</text><text x="85" y="258" fill="#c0303f">1P 左線</text>
+     <rect x="290" y="215" width="90" height="56" rx="8" fill="#fde3df" stroke="#c0303f" stroke-width="3"/><text x="335" y="240" fill="#333">高地板</text><text x="335" y="258" fill="#c0303f">1P 右線</text>
+     <rect x="40" y="28" width="90" height="56" rx="8" fill="#f2f2f2" stroke="#999" stroke-dasharray="5 3"/><text x="85" y="60" fill="#777">2P↔3P</text>
+     <rect x="290" y="28" width="90" height="56" rx="8" fill="#f2f2f2" stroke="#999" stroke-dasharray="5 3"/><text x="335" y="60" fill="#777">3P↔4P</text>
+    </g>
+    <!-- 玩家 -->
+    <g font-size="16" font-weight="900" fill="#fff" text-anchor="middle">
+     <circle cx="210" cy="262" r="26" fill="#c0303f"/><text x="210" y="268">1P</text>
+     <circle cx="56" cy="150" r="26" fill="#9a5ec8"/><text x="56" y="156">2P</text>
+     <circle cx="210" cy="38" r="26" fill="#e0702a"/><text x="210" y="44">3P</text>
+     <circle cx="364" cy="150" r="26" fill="#7a7a7a"/><text x="364" y="156">4P</text>
+    </g>
+    <path d="M184 262H134M236 262h50" stroke="#c0303f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M85 212V180M335 212V180" stroke="#c0303f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 6"/>
+    <text x="210" y="228" text-anchor="middle" font-size="12" fill="#b04030" font-weight="800">↑ 打不到 3P</text>
+   </svg>
+   <figcaption>以 1P 為例：左線對 2P、右線對 4P（紅框）</figcaption>
+  </figure>
+  <div class="do"><span><b>動作</b>：請每個人摸一下自己左右兩塊高地板。</span></div>
+ </div>
+</section>
+
+<!-- ③ -->
+<section class="sec" style="--c:#7f7a6c;--ct:#f3f0e8">
+ <div class="sec-h"><div class="num">3</div><h3>資源牌就是一切</h3><span class="chip">1 分</span><span class="chip">指著：貿易軌</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><span class="rc wind"><svg><use href="#i-wind"/></svg></span>風</span>
+   <span class="tk"><span class="rc earth"><svg><use href="#i-earth"/></svg></span>地</span>
+   <span class="tk"><span class="rc water"><svg><use href="#i-water"/></svg></span>水</span>
+   <span class="tk"><span class="rc fire"><svg><use href="#i-fire"/></svg></span>火</span>
+   <span class="tk"><span class="rc ww"></span><span class="rc ef"></span>雙色</span>
+   <span class="tk"><span class="rc all"></span>四色</span>
+  </div>
+  <div class="say">「這些牌是<b>錢</b>，是<b>兵</b>，也是<b>外交的籌碼</b>。四種顏色：風、地、水、火。最右邊是雙色和四色，可以當它有的任一種顏色用。」</div>
+  <div class="say">「手牌最多 <b>6 張</b>，多的要賣掉。」</div>
+  <div class="keep">一張牌三種用途：賣錢、組兵、外交出價</div>
+ </div>
+</section>
+
+<!-- ④ -->
+<section class="sec" style="--c:var(--trade);--ct:#fbf3df">
+ <div class="sec-h"><div class="num">4</div><h3>傭兵貿易：拿牌</h3><span class="chip">1.5 分</span><span class="chip">指著：貿易軌</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic"><use href="#i-lb"/></svg>買＝付款</span>
+   <span class="tk"><svg class="ic"><use href="#i-ls"/></svg>賣＝收錢</span>
+   <span class="tk"><svg class="ic"><use href="#i-coin"/></svg>分數</span>
+  </div>
+  <div class="say">「每回合拿一次牌。選一條顏色，從<b>最左邊</b>開始拿，拿 1、2 或 3 張。」</div>
+  <figure>
+   <div class="track">
+    <div class="slot"><span class="rc empty"></span><span class="pr">1</span></div>
+    <div class="slot"><span class="rc empty"></span><span class="pr">1</span></div>
+    <div class="slot t1 t3"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">1</span></div>
+    <div class="slot t3"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">1</span></div>
+    <div class="slot t3"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">2</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">2</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">2</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">3</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">3</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">3</span></div>
+    <div class="slot"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="pr">4</span></div>
+    <div class="slot"><span class="rc ww"></span><span class="pr">4</span></div>
+    <div class="slot"><span class="rc all"></span><span class="pr">5</span></div>
+   </div>
+   <figcaption>範例：風軌最左 2 格已被拿走。越往右越貴，最右邊是雙色、四色萬用牌。</figcaption>
+   <div class="trade3">
+    <div class="tcard a"><div class="big">拿 1 張</div>不用付錢，<b>還賺</b>那格分數<br><svg class="ic"><use href="#i-ls"/></svg> <b>+1</b> <svg class="ic"><use href="#i-coin"/></svg></div>
+    <div class="tcard b"><div class="big">拿 2 張</div><b>免費</b><br>&nbsp;</div>
+    <div class="tcard c"><div class="big">拿 3 張</div>付<b>第 3 張</b>那格價格<br><svg class="ic"><use href="#i-lb"/></svg> <b>−2</b> <svg class="ic"><use href="#i-coin"/></svg></div>
+   </div>
+  </figure>
+  <div class="say">「<b>想賺錢拿 1 張，想組兵拿 3 張。</b>」</div>
+  <div class="say">「賣牌：放回那條軌<b>最右邊的空格</b>，拿那格的價格。」</div>
+  <div class="do"><span><b>動作</b>：真的從風軌拿 3 張，指著第 3 張下面的價格，從分數軌扣掉。</span></div>
+  <div class="keep">賺錢拿 1，組兵拿 3</div>
+ </div>
+</section>
+
+<!-- ⑤ -->
+<section class="sec" style="--c:var(--army);--ct:#e9f6ec">
+ <div class="sec-h"><div class="num">5</div><h3>出戰：組軍</h3><span class="chip">1.5 分</span><span class="chip">指著：克制圈、武力片</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic"><use href="#i-pip"/></svg>武力片</span>
+   <span class="tk"><svg class="ic"><use href="#i-newtag"/></svg>新軍隊標記</span>
+   <span class="tk"><svg class="ic"><use href="#i-sword"/></svg>武力</span>
+  </div>
+  <div class="say">「<b>3 張同色 ＝ 1 支軍隊</b>，放到你的左線或右線。一回合可以連續出好幾支。」</div>
+  <div class="armies">
+   <div class="army wind"><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="rc wind"><svg><use href="#i-wind"/></svg></span><span class="rc wind"><svg><use href="#i-wind"/></svg></span><div class="pw">1 片 × 6</div><div class="pips"><svg class="ic lg"><use href="#i-pip"/></svg></div><div class="one">一拳打完</div></div>
+   <div class="army earth"><span class="rc earth"><svg><use href="#i-earth"/></svg></span><span class="rc earth"><svg><use href="#i-earth"/></svg></span><span class="rc earth"><svg><use href="#i-earth"/></svg></span><div class="pw">2 片 × 4</div><div class="pips"><svg class="ic lg"><use href="#i-pip"/></svg><svg class="ic lg"><use href="#i-pip"/></svg></div><div class="one">穩</div></div>
+   <div class="army water"><span class="rc water"><svg><use href="#i-water"/></svg></span><span class="rc water"><svg><use href="#i-water"/></svg></span><span class="rc water"><svg><use href="#i-water"/></svg></span><div class="pw">3 片 × 3</div><div class="pips"><svg class="ic lg"><use href="#i-pip"/></svg><svg class="ic lg"><use href="#i-pip"/></svg><svg class="ic lg"><use href="#i-pip"/></svg></div><div class="one">平均</div></div>
+   <div class="army fire"><span class="rc fire"><svg><use href="#i-fire"/></svg></span><span class="rc fire"><svg><use href="#i-fire"/></svg></span><span class="rc fire"><svg><use href="#i-fire"/></svg></span><div class="pw">5 片 × 2</div><div class="pips"><svg class="ic"><use href="#i-pip"/></svg><svg class="ic"><use href="#i-pip"/></svg><svg class="ic"><use href="#i-pip"/></svg><svg class="ic"><use href="#i-pip"/></svg><svg class="ic"><use href="#i-pip"/></svg></div><div class="one">輕但耐打</div></div>
+  </div>
+  <div class="say">「<b>片數 ＝ 能打幾次，武力 ＝ 每次打多痛。</b>放下去插一個 <svg class="ic sm"><use href="#i-newtag"/></svg>『新』標記，<b>這回合不打，下回合開始才打</b>。」</div>
+  <figure>
+   <svg viewBox="0 0 240 200" width="240">
+    <circle cx="120" cy="100" r="80" fill="#f4f4f0" stroke="#999"/>
+    <use href="#i-wind" x="96" y="2" width="48" height="48"/>
+    <use href="#i-earth" x="190" y="76" width="48" height="48"/>
+    <use href="#i-water" x="96" y="150" width="48" height="48"/>
+    <use href="#i-fire" x="2" y="76" width="48" height="48"/>
+    <g stroke="#d0543f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M152 36q30 12 40 40"/><path d="M182 70l10 8 2-13"/>
+     <path d="M192 128q-12 30-42 40"/><path d="M158 174l-9-6 12-4"/>
+     <path d="M90 166q-30-10-42-40"/><path d="M45 136l3-11 9 8"/>
+     <path d="M46 72q10-28 42-38"/><path d="M80 28l10 6-11 5"/>
+    </g>
+    <text x="120" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#333">克制</text>
+   </svg>
+   <figcaption>風剋地 → 地剋水 → 水剋火 → 火剋風</figcaption>
+  </figure>
+  <div class="do"><span><b>動作</b>：把四種武力片照上表排在克制圈旁邊，讓大家看到「風 1 片、火 5 片」的差別。</span></div>
+  <div class="keep">片數＝打幾次，武力＝打多痛；出兵下回合才打</div>
+ </div>
+</section>
+
+<!-- ⑥ -->
+<section class="sec" style="--c:var(--war);--ct:#fdecea">
+ <div class="sec-h"><div class="num">6</div><h3>開戰：拔河 ← 最重要，講慢一點</h3><span class="chip">2.5 分</span><span class="chip">指著：高地板血條</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic"><use href="#i-heart"/></svg>血條標記</span>
+   <span class="tk"><svg class="ic"><use href="#i-shield"/></svg>防禦</span>
+   <span class="tk"><svg class="ic"><use href="#i-boom"/></svg>傷害</span>
+   <span class="tk"><svg class="ic"><use href="#i-minus"/></svg>減需求圓片 −8／−15／−20</span>
+  </div>
+  <div class="say">「你的回合一開始，你的軍隊先動，分兩步。」</div>
+  <table style="--ct:#fdecea">
+   <tr><th style="width:30%">第一步：新軍隊判定<br><span style="font-weight:400;font-size:12.5px">只看插著 <svg class="ic sm"><use href="#i-newtag"/></svg> 的軍隊</span></th><td>對面那條線有<b>克制你</b>的軍隊 → 你這支 <b>少 1 片</b><br>對面<b>沒有軍隊</b> → 你<b>白拿 1 張牌</b></td></tr>
+   <tr><th>第二步：打</th><td>每條線上，你的每支軍隊各<b>丟掉 1 片</b>，武力加起來，<b>減掉對方那條線有幾支軍隊</b>（1 支擋 1 點），剩下的就是傷害，打在對方血條上</td></tr>
+  </table>
+  <figure>
+   <svg viewBox="0 0 560 90" width="560">
+    <rect x="10" y="12" width="110" height="64" rx="10" fill="#7d7a8a"/><use href="#i-pip" x="20" y="24" width="40" height="40"/><text x="88" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">6</text>
+    <text x="140" y="54" font-size="30" font-weight="900" fill="#555">−</text>
+    <rect x="168" y="12" width="110" height="64" rx="10" fill="#eef0f4" stroke="#6f7c8c"/><use href="#i-shield" x="176" y="24" width="40" height="40"/><text x="246" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#333">1</text>
+    <text x="296" y="54" font-size="30" font-weight="900" fill="#555">＝</text>
+    <rect x="332" y="12" width="110" height="64" rx="10" fill="#fdecea" stroke="#d0543f"/><use href="#i-boom" x="340" y="24" width="40" height="40"/><text x="410" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#d0543f">5</text>
+    <text x="456" y="36" font-size="13" fill="#555">風軍丟 1 片</text><text x="456" y="54" font-size="13" fill="#555">對方 1 支軍隊</text><text x="456" y="72" font-size="13" font-weight="800" fill="#d0543f">打掉 5 血</text>
+   </svg>
+  </figure>
+  <div class="do"><span><b>動作</b>：在一塊高地板上擺一支風軍、對面擺一支軍隊，實際算一次「6 − 1 = 5」，把對方血條推 5 格。</span></div>
+  <div class="say">「前線一開始在中間<b>高地</b>，兩邊各 8 血。誰先把對方打到 0，前線就往對方那邊推一格，血條重來。前線在誰家，誰的血就比較厚。」</div>
+  <figure>
+   <svg viewBox="0 0 640 230" width="640">
+    <g font-size="13" font-weight="800" text-anchor="middle">
+     <text x="60" y="22" fill="#c0303f">◀ 1P 家</text><text x="580" y="22" fill="#9a5ec8">2P 家 ▶</text>
+    </g>
+    <!-- 段 -->
+    <g>
+     <rect x="10" y="62" width="116" height="60" rx="8" fill="#fbe1e3" stroke="#c0303f" stroke-width="2"/><use href="#i-keep" x="50" y="68" width="36" height="36" style="color:#c0303f"/><text x="68" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#c0303f">1P 堡壘</text>
+     <rect x="132" y="62" width="116" height="60" rx="8" fill="#fbe1e3" stroke="#c0303f" stroke-width="2"/><use href="#i-tower" x="172" y="68" width="36" height="36" style="color:#c0303f"/><text x="190" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#c0303f">1P 塔</text>
+     <rect x="254" y="62" width="132" height="60" rx="8" fill="#555" stroke="#222" stroke-width="2"/><text x="320" y="99" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">高地</text>
+     <rect x="392" y="62" width="116" height="60" rx="8" fill="#efe3f8" stroke="#9a5ec8" stroke-width="2"/><use href="#i-tower" x="432" y="68" width="36" height="36" style="color:#9a5ec8"/><text x="450" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#9a5ec8">2P 塔</text>
+     <rect x="514" y="62" width="116" height="60" rx="8" fill="#efe3f8" stroke="#9a5ec8" stroke-width="2"/><use href="#i-keep" x="554" y="68" width="36" height="36" style="color:#9a5ec8"/><text x="572" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#9a5ec8">2P 堡壘</text>
+    </g>
+    <polygon points="320,58 308,40 332,40" fill="#333"/><text x="320" y="34" text-anchor="middle" font-size="11" fill="#333" font-weight="800">前線起點</text>
+    <!-- 血量 -->
+    <g font-size="12" text-anchor="middle" fill="#333">
+     <text x="68" y="142">1P 守 20</text><text x="68" y="158">2P 攻 15</text>
+     <text x="190" y="142">1P 守 15</text><text x="190" y="158">2P 攻 10</text>
+     <text x="320" y="146" font-weight="800">雙方各 8</text>
+     <text x="450" y="142">2P 守 15</text><text x="450" y="158">1P 攻 10</text>
+     <text x="572" y="142">2P 守 20</text><text x="572" y="158">1P 攻 15</text>
+    </g>
+    <!-- 1P 推進獎勵 -->
+    <path d="M330 186H620" stroke="#c0303f" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <g font-size="13" font-weight="900" text-anchor="middle">
+     <circle cx="386" cy="196" r="20" fill="#e9e4d8" stroke="#8a6c3e" stroke-width="2"/><text x="386" y="201">−8</text>
+     <circle cx="508" cy="196" r="20" fill="#e9e4d8" stroke="#8a6c3e" stroke-width="2"/><text x="508" y="201">−15</text>
+     <circle cx="620" cy="196" r="19" fill="#e9e4d8" stroke="#8a6c3e" stroke-width="2"/><text x="620" y="201">−20</text>
+    </g>
+    <text x="300" y="202" text-anchor="end" font-size="12.5" font-weight="800" fill="#c0303f">1P 第一次推過 → 勝利線降</text>
+   </svg>
+   <figcaption>每條線、每一段只領一次。一條線推到底共降 43，兩條線各算。</figcaption>
+  </figure>
+  <div class="say">「<b>每條線</b>你第一次推過對方的高地、塔、堡壘，你的勝利線降 <b>8、15、20</b>。」</div>
+  <div class="do"><span><b>動作</b>：把前線標記往 2P 那邊推一格，拿一枚 <svg class="ic sm"><use href="#i-minus"/></svg> −8 給 1P，再把 1P 的 <svg class="ic sm"><use href="#i-flag"/></svg> 勝利線往下移 8。</span></div>
+  <div class="keep">打仗不是加分，是把自己的勝利線往下拉</div>
+  <div class="later"><b>先不講</b>：雷印加倍、佔塔賣牌 +1、堡壘被破（溢傷、封線、移軍）→ 發生了再講</div>
+ </div>
+</section>
+
+<!-- ⑦ -->
+<section class="sec" style="--c:var(--dip);--ct:#e6f2fa">
+ <div class="sec-h"><div class="num">7</div><h3>外交</h3><span class="chip">2 分</span><span class="chip">指著：戰略台</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic" viewBox="0 0 24 34"><use href="#i-dip"/></svg>外交卡</span>
+   <span class="tk"><svg class="ic"><use href="#i-sp"/></svg>戰略點</span>
+   <span class="tk"><svg class="ic"><use href="#i-bolt"/></svg>雷印（部分卡有）</span>
+   <span class="tk">外交軌方塊</span>
+  </div>
+  <div class="say">「中間這 4 張是外交卡。出價 ＝ <b>卡上指定的 2 張牌</b>（有幾張還要多付 2 分）＋<b>任意多張多出來的牌</b>。多出來的最多的人領先；別人要搶，多出來的牌要<b>嚴格比你多</b>。」</div>
+  <figure>
+   <svg viewBox="0 0 620 170" width="620">
+    <use href="#i-dip" x="20" y="10" width="100" height="142"/>
+    <text x="70" y="166" text-anchor="middle" font-size="12" fill="#555">外交卡 需 🔥＋風</text>
+    <text x="140" y="85" font-size="28" font-weight="900" fill="#2f8fc9">＝</text>
+    <!-- 指定 -->
+    <rect x="172" y="30" width="130" height="100" rx="10" fill="#e6f2fa" stroke="#2f8fc9" stroke-width="2"/>
+    <text x="237" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#2f8fc9">指定 2 張</text>
+    <rect x="190" y="60" width="40" height="56" rx="5" fill="#e8c21e"/><use href="#i-fire" x="196" y="74" width="28" height="28"/>
+    <rect x="244" y="60" width="40" height="56" rx="5" fill="#9b98a6"/><use href="#i-wind" x="250" y="74" width="28" height="28"/>
+    <text x="318" y="85" font-size="28" font-weight="900" fill="#2f8fc9">＋</text>
+    <!-- 多出 -->
+    <rect x="350" y="30" width="250" height="100" rx="10" fill="#fff7e0" stroke="#d0902f" stroke-width="2"/>
+    <text x="475" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#b8740f">多出來的牌（比張數）</text>
+    <rect x="368" y="60" width="40" height="56" rx="5" fill="#2f86b0"/><rect x="418" y="60" width="40" height="56" rx="5" fill="#8a5a44"/><rect x="468" y="60" width="40" height="56" rx="5" fill="#2f86b0"/>
+    <text x="555" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#b8740f">3 張</text>
+    <text x="475" y="148" text-anchor="middle" font-size="12.5" fill="#d0543f" font-weight="800">別人要搶：至少 4 張</text>
+   </svg>
+  </figure>
+  <div class="say">「出價後不是馬上得到。要撐到<b>你下一次外交階段還是你的</b>，才算得標。」</div>
+  <table style="--ct:#e6f2fa">
+   <tr><th style="width:24%">得標</th><td><svg class="ic sm"><use href="#i-sp"/></svg> 1 戰略點 ＋ 卡上的外交星 ＋ 多出來的牌每張選「賣錢」或「換 1 <svg class="ic sm"><use href="#i-sp"/></svg>」</td></tr>
+   <tr><th>被搶也不虧</th><td>指定的 2 張變 2 <svg class="ic sm"><use href="#i-sp"/></svg>，多出來的照市價賣掉（多付的 2 分不退）</td></tr>
+   <tr><th>外交星</th><td>推你的外交軌；到 <b>2、3、5 星</b>解鎖技能（板上有畫，<b>到了再看</b>）。5 星再 +6 分，第一個到的再 +3</td></tr>
+   <tr><th>戰略點用途</th><td>學新隊長 <b>2</b> ／ 升級 <b>1</b> ／ 換同階 <b>1</b> ／ 聖物 <b>1</b></td></tr>
+  </table>
+  <div class="do"><span><b>動作</b>：自己示範押一次牌——指定 2 張露在卡片上方、多出來的疊在後面，放上自己的領標標記。</span></div>
+  <div class="keep">比的是「多出來的張數」；撐到下次外交才得標</div>
+ </div>
+</section>
+
+<!-- ⑧ -->
+<section class="sec" style="--c:var(--capt);--ct:#f7ebe2">
+ <div class="sec-h"><div class="num">8</div><h3>隊長，然後選隊長</h3><span class="chip">1 分</span><span class="chip">指著：隊長卡</span></div>
+ <div class="sec-b">
+  <div class="tokens"><b>拿出這些</b>
+   <span class="tk"><svg class="ic" viewBox="0 0 24 34"><use href="#i-capfront"/></svg>隊長卡（Ⅰ／Ⅱ／Ⅲ 三行）</span>
+   <span class="tk"><svg class="ic" viewBox="0 0 24 34"><use href="#i-capback"/></svg>蓋著＝背面</span>
+  </div>
+  <div class="say">「隊長是<b>每次出戰都會發動</b>的技能，越升級越強。每人最多 2 張。」</div>
+  <div class="say">「現在看你手上兩張，<b>留一張、蓋起來</b>。蓋著的隊長對手看不到、也不能借，等你第一次出戰發動才翻開。另一張交回來。」</div>
+  <figure>
+   <svg viewBox="0 0 420 140" width="420">
+    <use href="#i-capfront" x="20" y="10" width="70" height="100"/><use href="#i-capfront" x="100" y="10" width="70" height="100"/>
+    <text x="95" y="130" text-anchor="middle" font-size="13" fill="#555">發 2 張</text>
+    <path d="M190 60h50m-14-12 14 12-14 12" stroke="#a0522d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#i-capback" x="260" y="10" width="70" height="100"/>
+    <text x="295" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#a0522d">留 1 張蓋著</text>
+    <text x="345" y="56" font-size="12" fill="#555">出戰時</text><text x="345" y="74" font-size="12" fill="#555">才翻開</text>
+   </svg>
+  </figure>
+  <div class="do"><span><b>動作</b>：等大家選完、蓋好，收回沒選的，補到公開隊長區和隊長牌庫（聖物洗好放牌庫最底）。</span></div>
+ </div>
+</section>
+
+<!-- ⑨ -->
+<section class="sec" style="--c:#333;--ct:#f1f1f1">
+ <div class="sec-h"><div class="num">9</div><h3>回合順序收尾</h3><span class="chip">0.5 分</span><span class="chip">指著：高地板下方流程列</span></div>
+ <div class="sec-b">
+  <div class="flow">
+   <svg class="ic lg"><use href="#i-start"/></svg>
+   <span class="ph" style="background:var(--war)">1 開戰</span><span class="arrow">→</span>
+   <span class="ph" style="background:var(--trade)">2 傭兵貿易</span><span class="arrow">→</span>
+   <span class="ph" style="background:var(--dip)">3 外交</span><span class="arrow">→</span>
+   <span class="ph" style="background:var(--army)">4 出戰</span>
+   <svg class="ic lg"><use href="#i-end"/></svg>
+  </div>
+  <div class="say">「每個人的回合就是這四步。第一回合大家都沒軍隊，開戰是空的，<b>直接從拿牌開始</b>。」</div>
+ </div>
+</section>
+
+<div class="box pb">
+ <h2>第一輪怎麼帶</h2>
+ <ul class="check">
+  <li><span><b>你也下場</b>：你當 1P，第一回合一邊做一邊講。<b>你不下場</b>：站在 1P 旁邊陪他做。</span></li>
+  <li><span>給不知道怎麼開始的人一個套路：</span></li>
+ </ul>
+ <div class="flow" style="margin:12px 0">
+  <span class="ph" style="background:var(--trade)">拿 3 張同色</span><span class="arrow">→</span>
+  <span class="ph" style="background:var(--army)">出一支軍隊</span><span class="arrow">→</span>
+  <span class="ph" style="background:var(--dip)">剩的牌投外交</span>
+ </div>
+ <ul class="check">
+  <li><span>第一輪明牌，有人卡超過 1 分鐘就給建議。</span></li>
+  <li><span>第二輪起收牌，你只回答問題，不主動建議。</span></li>
+ </ul>
+</div>
+
+<div class="box">
+ <h2>邊玩邊補：發生了才講</h2>
+ <table>
+  <tr><th style="width:36%">發生什麼</th><th>這時候補講</th></tr>
+  <tr><td><svg class="ic"><use href="#i-boltpoints"/></svg> 有人第一次拿到雷印</td><td>1 個算 2 分。開戰時可丟 1 個讓 1 片武力 ×2（同時少那 2 分），每次開戰最多 1 個</td></tr>
+  <tr><td><svg class="ic"><use href="#i-card"/></svg> 手牌超過 6 張</td><td>多的賣回貿易軌</td></tr>
+  <tr><td><svg class="ic"><use href="#i-sp"/></svg> 有人有戰略點、公開區有隊長</td><td>學新 2／升級 1／換同階 1，可選任一張公開隊長；學新會領走卡上累積的分數</td></tr>
+  <tr><td><svg class="ic" viewBox="0 0 24 34"><use href="#i-capfront"/></svg> 有人想用別人的隊長</td><td>借公開區Ⅰ階付 1 分（分數放卡上）；借別人的按階數付分、要對方同意；蓋著的不能借</td></tr>
+  <tr><td><svg class="ic" viewBox="0 0 24 34"><use href="#i-capback"/></svg> 兩張隊長、至少一張還蓋著</td><td>出戰時可以只發動其中一張，另一張繼續蓋著</td></tr>
+  <tr><td>外交軌第一次到 2★</td><td>一起讀那一格的技能</td></tr>
+  <tr><td><svg class="ic"><use href="#i-water"/></svg> 有人拿到水 2★</td><td>擬態只在出戰時當萬能色，外交和聖物不行</td></tr>
+  <tr><td><svg class="ic"><use href="#i-occupy"/></svg> 前線第一次推到塔</td><td>佔領對方的塔：那條線賣牌 +1（拿 1 片佔領獎勵片）</td></tr>
+  <tr style="background:#f4eefb"><td><svg class="ic" viewBox="0 0 24 34"><use href="#i-relic"/></svg> 隊長牌庫抽完、翻出聖物</td><td>出戰階段可兌換：1 <svg class="ic sm"><use href="#i-sp"/></svg>＋9 分，可賣 0～2 張指定顏色的牌折抵，多的戰略點每點抵 1 分。勝利線降 8～11。被拿走會馬上補</td></tr>
+  <tr><td><svg class="ic" style="color:#777"><use href="#i-keep"/></svg> 堡壘快被打破</td><td>破堡：多出的傷害扣對方分數、那條線關閉 <svg class="ic sm"><use href="#i-no"/></svg>，攻方剩下的軍隊移到另一條線</td></tr>
+ </table>
+</div>
+
+<div class="box">
+ <h2>新手最常問／最常誤會</h2>
+ <div class="faq">
+  <div><b>拿 1 張還賺錢？</b>對，拿 1 張是賺分的動作。</div>
+  <div><b>出兵當下就打？</b>不會，下回合開戰才打。</div>
+  <div><b>防禦是什麼？</b>對方那條線有幾支軍隊，就擋幾點。</div>
+  <div><b>出價就得標？</b>不是，要撐到你下一次外交。</div>
+  <div><b>雙色牌能當外交指定牌？</b>可以，雙色、四色在出戰、外交、聖物都算它有的顏色。</div>
+  <div><b>勝利要等回合結束？</b>不用，分數碰到勝利線就贏（雷印 1 個算 2 分）。</div>
+  <div><b>能打正對面的人嗎？</b>軍隊不行。少數隊長技能（例如暗影刺客Ⅱ）可以選任一位對手。</div>
+  <div><b>被搶標虧大了？</b>不會，指定 2 張換 2 戰略點，多出的照市價賣。</div>
+ </div>
+</div>
+
+<!-- 玩家小抄 -->
+<div class="cheat">
+ <h2>玩家小抄（每人一張）</h2>
+ <div class="row"><div class="k" style="background:var(--base)">怎麼贏</div><div><svg class="ic"><use href="#i-coin"/></svg> 分數（＋<svg class="ic sm"><use href="#i-boltpoints"/></svg>×2）≥ <svg class="ic"><use href="#i-flag"/></svg> 勝利線（從 60 往下降），<b>碰到立刻贏</b></div></div>
+ <div class="row"><div class="k" style="background:#333">回合</div><div><b style="color:var(--war)">開戰</b> → <b style="color:var(--trade)">傭兵貿易</b> → <b style="color:var(--dip)">外交</b> → <b style="color:var(--army)">出戰</b>　｜　手牌上限 6</div></div>
+ <div class="row"><div class="k" style="background:var(--trade)">貿易</div><div>選一色從最左拿：<b>1 張</b>＝賺那格分　<b>2 張</b>＝免費　<b>3 張</b>＝付第 3 張價</div></div>
+ <div class="row"><div class="k" style="background:var(--army)">出戰</div><div><b>3 張同色＝1 支軍隊</b>，放左線或右線，下回合才打<br>
+  <svg class="ic sm"><use href="#i-wind"/></svg> 1片×6　<svg class="ic sm"><use href="#i-earth"/></svg> 2片×4　<svg class="ic sm"><use href="#i-water"/></svg> 3片×3　<svg class="ic sm"><use href="#i-fire"/></svg> 5片×2<br>
+  克制：<svg class="ic sm"><use href="#i-wind"/></svg>→<svg class="ic sm"><use href="#i-earth"/></svg>→<svg class="ic sm"><use href="#i-water"/></svg>→<svg class="ic sm"><use href="#i-fire"/></svg>→<svg class="ic sm"><use href="#i-wind"/></svg></div></div>
+ <div class="row"><div class="k" style="background:var(--war)">開戰</div><div><svg class="ic sm"><use href="#i-newtag"/></svg> 新軍隊：被剋 −1 片／對面沒人 拿 1 張<br>每支軍隊丟 1 片：<svg class="ic sm"><use href="#i-sword"/></svg> 武力加總 − <svg class="ic sm"><use href="#i-shield"/></svg> 對方軍隊數 ＝ <svg class="ic sm"><use href="#i-boom"/></svg> 傷害</div></div>
+ <div class="row"><div class="k" style="background:var(--war)">拔河</div><div>高地 各 8　｜　塔 守 15／攻 10　｜　堡壘 守 20／攻 15<br>每條線首次推過 高地／塔／堡壘：<svg class="ic sm"><use href="#i-flag"/></svg> <b>−8／−15／−20</b></div></div>
+ <div class="row"><div class="k" style="background:var(--dip)">外交</div><div>指定 2 張＋多出的牌，<b>多出的最多者領先</b>，搶要嚴格多<br>撐到你下次外交＝得標：<svg class="ic sm"><use href="#i-sp"/></svg> 1＋外交星（2／3／5★ 解鎖技能）</div></div>
+ <div class="row"><div class="k" style="background:var(--capt)">戰略點</div><div><svg class="ic sm"><use href="#i-sp"/></svg> 學新隊長 2　升級 1　換同階 1　<span style="color:var(--relic);font-weight:800">聖物 1＋9 分</span></div></div>
+</div>
+
+<div class="box">
+ <h2>這次測試要記下來的</h2>
+ <ul class="check">
+  <li><span>講解實際花了幾分鐘？哪一段大家眼神放空？</span></li>
+  <li><span><b>哪條規則被問最多次</b>（劃正字）</span></li>
+  <li><span>每輪約幾分鐘、總共幾輪、誰贏、靠什麼贏（打線降需求／外交／聖物）</span></li>
+  <li><span>有沒有人整場沒碰某個系統（從沒出兵、從沒投外交）</span></li>
+  <li><span>實體操作卡住的地方：哪個配件不夠、哪張卡面看不懂、哪個步驟容易忘（丟武力片、補公開隊長）</span></li>
+ </ul>
+ <p style="margin:12px 0 4px"><b>結束後問三題</b></p>
+ <ol style="margin:0;padding-left:22px">
+  <li>哪個部分最好玩？</li>
+  <li>哪裡讓你搞不懂，或覺得很麻煩？</li>
+  <li>如果再玩一次，你會換什麼打法？</li>
+ </ol>
+</div>
+
+</div>
+</body></html>
